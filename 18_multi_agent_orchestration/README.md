@@ -1,4 +1,4 @@
-# Multi-Agent Task Orchestration System
+# 18 — Multi-Agent Task Orchestration System
 
 An event-driven multi-agent pipeline where specialized agents (Planner, Researcher, Executor, Reviewer) collaborate on complex tasks via a pub/sub event bus, MCP-style tool registry, and human-in-the-loop checkpoint gates.
 
@@ -151,7 +151,7 @@ State Summary:
 ├── examples/
 │   ├── code_review_pipeline.py      # Code review demo
 │   └── research_pipeline.py         # Research synthesis demo
-├── tests/                           # 33 tests, all passing
+├── tests/                           # 37 tests, all passing
 ├── notebooks/                       # Interactive walkthrough
 ├── diagrams/                        # Architecture diagrams
 └── docs/                            # Design decisions

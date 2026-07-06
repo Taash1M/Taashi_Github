@@ -1,4 +1,4 @@
-# People Analytics NLP Suite
+# 20 — People Analytics NLP Suite
 
 Unified analytics platform for data-driven workforce decisions. Three modules, **NLP sentiment analysis**, **headcount forecasting**, and **organizational network analysis**, processing 5,000-employee synthetic HR data with survey responses, collaboration metadata, and 36 months of headcount history.
 

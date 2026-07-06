@@ -1,4 +1,4 @@
-# 11. Azure Data Factory CI/CD with Medallion Architecture
+# 11 — Azure Data Factory CI/CD with Medallion Architecture
 
 ## 💡 Project Overview: Enterprise Azure Integration
 

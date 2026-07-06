@@ -1,4 +1,4 @@
-# 12. Platform Leadership Assets
+# 17 — Platform Leadership Assets
 
 This folder collects **manager/director-level artifacts** that complement the
 hands-on engineering work in the rest of this GitHub. It is designed to show

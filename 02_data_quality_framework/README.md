@@ -1,4 +1,4 @@
-# Data Quality Framework (Great Expectations + pytest)
+# 02 — Data Quality Framework (Great Expectations + pytest)
 
 This project demonstrates a **data quality framework** similar to those I've implemented in 
 production: combining Great Expectations, pytest, and CI/CD to ensure trustworthy, governed data.

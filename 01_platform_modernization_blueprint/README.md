@@ -1,4 +1,4 @@
-# Platform Modernization Blueprint (Azure + Databricks + dbt)
+# 01 — Platform Modernization Blueprint (Azure + Databricks + dbt)
 
 ## Executive Summary
 
@@ -257,3 +257,7 @@ When modernizing your platform, consider:
 ## License
 
 See [LICENSE](../LICENSE) for details.
+
+## Architecture
+
+See [diagrams/architecture.md](./diagrams/architecture.md) for the full Mermaid diagram and design narrative.

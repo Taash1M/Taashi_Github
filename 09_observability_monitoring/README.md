@@ -1,4 +1,4 @@
-# Observability & Monitoring (Metrics, Logs, Traces Concept)
+# 09 — Observability & Monitoring (Metrics, Logs, Traces Concept)
 
 This project demonstrates how I think about **observability** for data platforms:
 

@@ -1,4 +1,4 @@
-# Netflix-Scale Streaming Pipeline (Kafka → Spark → Lake)
+# 05 — Netflix-Scale Streaming Pipeline (Kafka → Spark → Lake)
 
 This project illustrates a **streaming data pipeline** pattern aligned with 
 large-scale environments like Netflix:
@@ -14,3 +14,7 @@ large-scale environments like Netflix:
 - `tests/test_event_schema.py`: Validates schema assumptions.
 
 This repo is about showing distributed systems thinking, not full infra spin-up.
+
+## Architecture
+
+See [diagrams/architecture.md](./diagrams/architecture.md) for the full Mermaid diagram and design narrative.

@@ -1,4 +1,4 @@
-# Case Studies Portfolio
+# 10 — Case Studies Portfolio
 
 This folder contains **narrative case studies** that connect architecture, code, and impact.
 
