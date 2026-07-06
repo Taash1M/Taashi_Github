@@ -1,4 +1,4 @@
-# Project 16: The Wall Street Swarm (Multi-Agent System)
+# 16 — The Wall Street Swarm (Multi-Agent Financial Analyst System)
 
 ## 1. Problem Statement
 **The Challenge:** High-value financial analysis requires synthesizing data from disparate sources (news, 10-K filings, real-time pricing). Human analysts spend 80% of their time gathering data and only 20% analyzing it.

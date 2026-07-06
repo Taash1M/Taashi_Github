@@ -1,4 +1,4 @@
-# dbt Warehouse Modeling (Dimensional Models + Tests)
+# 06 — dbt Warehouse Modeling (Dimensional Models + Tests)
 
 This project highlights my approach to **analytics engineering** with dbt:
 

@@ -1,4 +1,4 @@
-# Responsible AI Framework for HR Analytics
+# 21 — Responsible AI Framework for HR Analytics
 
 A framework for evaluating and governing ML models used in HR decision-making. Implements bias detection, explainability, model governance, and privacy controls aligned with Microsoft's Responsible AI Standard and EEOC compliance requirements.
 

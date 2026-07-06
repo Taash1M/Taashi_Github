@@ -1,4 +1,4 @@
-# Snowflake End-to-End Demo (Ingestion, Modeling, Optimization)
+# 04 — Snowflake End-to-End Demo (Ingestion, Modeling, Optimization)
 
 This project showcases how I approach **Snowflake-centric** data engineering:
 
