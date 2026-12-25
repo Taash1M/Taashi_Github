@@ -1,0 +1,10 @@
+pyiceberg[pyarrow,sql-sqlite]==0.12.0
+pyarrow==27.0.0
+confluent-kafka==2.16.2
+psycopg[binary]==3.3.11
+pyyaml>=6.0
+fastavro>=1.10
+duckdb==2.0.1
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
+pytest>=8.0

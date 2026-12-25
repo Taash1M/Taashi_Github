@@ -1,0 +1,15 @@
+# DuckDB reads the Iceberg tables through PyIceberg, so no warehouse account is needed.
+shop:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE', '../warehouse') }}/marts.duckdb"
+      threads: 4
+      plugins:
+        - module: iceberg
+          alias: lake
+          config:
+            catalog: shop
+            type: sql
+            uri: "sqlite:///{{ env_var('WAREHOUSE', '../warehouse') }}/catalog.db"

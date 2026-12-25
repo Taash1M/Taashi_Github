@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: current
+    description: Latest version of each source row, kept up to date by the sink.
+    config: {plugin: lake}
+    tables:
+      - name: customers
+        # The plugin copies a source into the marts database. Naming the columns keeps personal data out of it.
+        config: {selected_fields: [customer_id, region, segment, updated_at]}
+      - name: orders
+      - name: order_lines
+      - name: payments
+  - name: log
+    description: Every change, in Kafka order. Holds no personal data.
+    config: {plugin: lake}
+    tables: [{name: customers}, {name: orders}]

@@ -1,0 +1,39 @@
+# One contract per source table. The sink builds Iceberg schemas from this file, rejects events
+# that break it, and knows which columns are personal data. No column is written that is not here.
+version: 1
+tables:
+  customers:
+    key: [customer_id]
+    subject_key: customer_id
+    columns:
+      customer_id: {type: long, required: true}
+      email: {type: string, pii: true}
+      full_name: {type: string, pii: true}
+      phone: {type: string, pii: true}
+      region: {type: string, required: true}
+      segment: {type: string, required: true, allowed: [consumer, business, enterprise]}
+      updated_at: {type: timestamp, required: true}
+  orders:
+    key: [order_id]
+    columns:
+      order_id: {type: long, required: true}
+      customer_id: {type: long, required: true}
+      status: {type: string, required: true, allowed: [placed, shipped, delivered, cancelled]}
+      currency: {type: string, required: true}
+      ordered_at: {type: timestamp, required: true}
+      updated_at: {type: timestamp, required: true}
+  order_lines:
+    key: [order_id, line_no]
+    columns:
+      order_id: {type: long, required: true}
+      line_no: {type: long, required: true}
+      sku: {type: string, required: true}
+      quantity: {type: long, required: true, min: 1}
+      unit_price: {type: decimal, required: true, min: 0}
+  payments:
+    key: [payment_id]
+    columns:
+      payment_id: {type: long, required: true}
+      order_id: {type: long, required: true}
+      amount: {type: decimal, required: true, min: 0}
+      paid_at: {type: timestamp, required: true}

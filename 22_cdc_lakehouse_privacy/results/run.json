@@ -1,0 +1,124 @@
+{
+  "input": {
+    "customers": 5000,
+    "orders": 40000,
+    "changes": 20000
+  },
+  "machine": {
+    "cpus": 4,
+    "python": "3.13.18"
+  },
+  "snapshot": {
+    "events": 177373,
+    "seconds": 7.8,
+    "events_per_second": 22747
+  },
+  "crash": {
+    "events_in_flight": 14000,
+    "failure": "simulated crash between the log commit and the current-state commit"
+  },
+  "changes": {
+    "events": 20915,
+    "seconds": 2.45,
+    "events_per_second": 8530
+  },
+  "reconciliation": [
+    {
+      "table": "customers",
+      "source_rows": 5000,
+      "target_rows": 5000,
+      "duplicate_keys": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "matches": true
+    },
+    {
+      "table": "orders",
+      "source_rows": 40000,
+      "target_rows": 40000,
+      "duplicate_keys": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "matches": true
+    },
+    {
+      "table": "order_lines",
+      "source_rows": 98727,
+      "target_rows": 98727,
+      "duplicate_keys": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "unit_price_difference": "0.00",
+      "matches": true
+    },
+    {
+      "table": "payments",
+      "source_rows": 33531,
+      "target_rows": 33531,
+      "duplicate_keys": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "amount_difference": "0.00",
+      "matches": true
+    }
+  ],
+  "erasure": {
+    "files_with_values_before": 2,
+    "files_with_values_after_delete_only": 2,
+    "unreferenced_files_removed": 20,
+    "files_with_values_after_erasure": 0,
+    "events_replayed": 9001,
+    "files_with_values_after_replay": 0,
+    "records_in_topics_before_purge": 198289,
+    "stream_records_with_values_after_purge": 0
+  },
+  "reconciliation_after_erasure": [
+    {
+      "table": "customers",
+      "source_rows": 5000,
+      "target_rows": 5000,
+      "duplicate_keys": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "matches": true
+    },
+    {
+      "table": "orders",
+      "source_rows": 40000,
+      "target_rows": 40000,
+      "duplicate_keys": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "matches": true
+    },
+    {
+      "table": "order_lines",
+      "source_rows": 98727,
+      "target_rows": 98727,
+      "duplicate_keys": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "unit_price_difference": "0.00",
+      "matches": true
+    },
+    {
+      "table": "payments",
+      "source_rows": 33531,
+      "target_rows": 33531,
+      "duplicate_keys": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "different": 0,
+      "amount_difference": "0.00",
+      "matches": true
+    }
+  ],
+  "quarantined": 0
+}

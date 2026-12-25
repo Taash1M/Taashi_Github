@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: fct_orders
+    description: One row per order, with what was billed, paid and still open.
+    config: {contract: {enforced: true}}
+    columns:
+      - {name: order_id, data_type: bigint, data_tests: [unique, not_null]}
+      - name: customer_id
+        data_type: bigint
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_customers'), field: customer_id}}
+      - {name: region, data_type: varchar, data_tests: [not_null]}
+      - {name: segment, data_type: varchar, data_tests: [not_null]}
+      - name: status
+        data_type: varchar
+        data_tests: [{accepted_values: {arguments: {values: [placed, shipped, delivered, cancelled]}}}]
+      - {name: ordered_at, data_type: timestamp with time zone}
+      - {name: line_count, data_type: bigint}
+      - {name: order_amount, data_type: "decimal(14,2)", data_tests: [not_null]}
+      - {name: paid_amount, data_type: "decimal(14,2)", data_tests: [not_null]}
+      - {name: open_amount, data_type: "decimal(14,2)", data_tests: [not_null]}
+      - {name: first_paid_at, data_type: timestamp with time zone}
+  - name: dim_customer_history
+    description: Region and segment over time, one row per version.
+    columns:
+      - {name: customer_id, data_tests: [not_null]}
+  - name: mart_open_receivables
+    description: Open balance by region and age band.
+    columns:
+      - {name: open_amount, data_tests: [not_null]}
