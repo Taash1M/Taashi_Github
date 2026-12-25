@@ -1,0 +1,51 @@
+{
+  "orders": 1500,
+  "late_before_any_delay": 2,
+  "shipments_delayed": 240,
+  "delay_days": 21,
+  "delays_that_made_an_order_late": 105,
+  "orders_made_late": 743,
+  "orders_that_contain_the_part": {
+    "flagged": 21574,
+    "missed": 0
+  },
+  "orders_due_during_the_gap": {
+    "flagged": 5441,
+    "missed": 0
+  },
+  "response": {
+    "late_dollars_without": 7281004,
+    "late_dollars_with": 685119,
+    "cost_of_actions": 1500945,
+    "cases_with_no_action_worth_taking": 13,
+    "actions_used": {
+      "expedite_shipment": 76,
+      "use_substitute": 60
+    }
+  },
+  "greedy_check": {
+    "cases_small_enough_to_try_everything": 80,
+    "greedy_found_the_best": 69,
+    "largest_gap_dollars": 9136
+  },
+  "worst_case": {
+    "shipment": "SH-01175",
+    "part": "B-235",
+    "late": 32,
+    "contain": 339,
+    "shortcut": 82,
+    "contain_missed": 0,
+    "shortcut_missed": 0,
+    "damage": 342643,
+    "left": 0,
+    "cost": 16574,
+    "actions": [
+      "expedite_shipment",
+      "use_substitute",
+      "use_substitute",
+      "use_substitute",
+      "use_substitute",
+      "use_substitute"
+    ]
+  }
+}

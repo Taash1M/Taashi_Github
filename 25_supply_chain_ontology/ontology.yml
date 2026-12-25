@@ -1,0 +1,55 @@
+# The business in three kinds of thing, in the way Palantir Foundry describes them:
+# objects (nouns), links (how they relate) and actions (the only way to change anything).
+objects:
+  Supplier:
+    key: supplier_id
+    properties: {supplier_id: string, name: string, region: string}
+  Part:
+    key: part_id
+    properties: {part_id: string, name: string, made_in_house: boolean, on_hand: integer}
+  BomLine:
+    key: bom_id
+    properties: {bom_id: string, parent_id: string, child_id: string, quantity: integer}
+  Substitute:
+    key: substitute_id
+    properties: {substitute_id: string, part_id: string, replacement_id: string, approved: boolean}
+  Shipment:
+    key: shipment_id
+    properties:
+      {shipment_id: string, part_id: string, supplier_id: string, quantity: integer, arrives: date, expedited_days: integer,
+       expedite_dollars_per_day: integer}
+  Customer:
+    key: customer_id
+    properties: {customer_id: string, name: string, tier: integer}
+  CustomerOrder:
+    key: order_id
+    properties:
+      {order_id: string, customer_id: string, part_id: string, quantity: integer, due: date, dollars: integer,
+       rank: integer, swaps: string}
+
+links:
+  shipment_part: {from: Shipment, property: part_id, to: Part}
+  shipment_supplier: {from: Shipment, property: supplier_id, to: Supplier}
+  bom_parent: {from: BomLine, property: parent_id, to: Part}
+  bom_child: {from: BomLine, property: child_id, to: Part}
+  substitute_part: {from: Substitute, property: part_id, to: Part}
+  substitute_replacement: {from: Substitute, property: replacement_id, to: Part}
+  order_customer: {from: CustomerOrder, property: customer_id, to: Customer}
+  order_part: {from: CustomerOrder, property: part_id, to: Part}
+
+actions:
+  report_delay:
+    description: A supplier says that a shipment will be late.
+    roles: [planner, buyer]
+    edits: [Shipment]
+    parameters: {shipment_id: string, days: integer}
+  expedite_shipment:
+    description: Pay to bring a shipment forward.
+    roles: [buyer]
+    edits: [Shipment]
+    parameters: {shipment_id: string, days: integer}
+  use_substitute:
+    description: Build one customer order with an approved replacement part.
+    roles: [planner]
+    edits: [CustomerOrder]
+    parameters: {order_id: string, substitute_id: string}
