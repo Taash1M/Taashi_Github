@@ -31,7 +31,10 @@ DEPENDENCY PREREQUISITE (per project)
     guessing or falling back to a grep-based count.
 
 USAGE
-    python3 tools/check_claims.py [path-to-repo-root]
+    python3 tools/check_claims.py [path-to-repo-root] [--only NN]
+
+    --only NN checks a single project, such as --only 22. CI uses it so
+    that each project can run in its own environment.
 
     Runs from the current Python interpreter (invoke with the
     appropriate per-project venv's interpreter — this script has no
@@ -55,6 +58,7 @@ SCOPE / GUARANTEES
       paths outside the repo.
     - Does not depend on change_ledger.csv or gate_log.md.
 """
+import argparse
 import re
 import subprocess
 import sys
@@ -97,8 +101,15 @@ def find_project_dirs(root: Path):
 
 
 def main():
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
-    project_dirs = {p.name: p for p in find_project_dirs(root)}
+    parser = argparse.ArgumentParser(description="Check test counts in Markdown files against pytest.")
+    parser.add_argument("root", nargs="?", type=Path, default=Path.cwd())
+    parser.add_argument("--only", metavar="NN", help="check one project, by its two-digit number")
+    args = parser.parse_args()
+    root = args.root
+    project_dirs = {p.name: p for p in find_project_dirs(root) if not args.only or p.name.startswith(f"{args.only}_")}
+    if not project_dirs:
+        print(f"No project folder matches {args.only}")
+        return 1
     testable = {name: p for name, p in project_dirs.items() if (p / "tests").is_dir()}
 
     mismatches = []
@@ -108,7 +119,9 @@ def main():
 
     md_files = sorted(root.rglob("*.md"))
     for md in md_files:
-        if "/.git/" in str(md):
+        if {".git", ".venv", "node_modules"} & set(md.parts):
+            continue
+        if args.only and md.relative_to(root).parts[0] not in project_dirs:
             continue
         try:
             text = md.read_text(encoding="utf-8", errors="ignore")
@@ -164,7 +177,7 @@ def main():
 
     if env_not_ready:
         print("ENVIRONMENT NOT READY -- cannot verify claims for:")
-        for proj, req, err in env_not_ready:
+        for proj, req, _ in env_not_ready:
             print(f"  - {proj} (install: {req})")
         return 2
 

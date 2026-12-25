@@ -60,92 +60,36 @@ I'm a **data engineering leader** with 15+ years architecting enterprise platfor
 
 ## Portfolio Index
 
-21 projects spanning cloud data platforms, ML, agentic AI systems, and responsible-AI/people-analytics work. All impact figures below reflect **reference-architecture demos** built to illustrate patterns, not literal production metrics from any single employer.
+25 folders. The five below are the newest and the best place to start: each one runs on a laptop, has tests, and reports numbers from a saved run. They are personal projects on synthetic data, not work done for an employer.
 
-### Section 1 — Cloud Data Platform Engineering
-- [01 — Platform Modernization Blueprint](./01_platform_modernization_blueprint) — Oracle → cloud migration reference architecture (Azure + Databricks + dbt)
-- [04 — Snowflake End-to-End Platform](./04_snowflake_end_to_end) — ingestion, modeling, and optimization patterns at scale
-- [05 — Netflix-Scale Streaming Pipeline](./05_netflix_scale_pipeline) — high-throughput streaming pattern (Kafka → Spark → Lake, simulated)
-- [06 — dbt Warehouse Modeling](./06_dbt_warehouse_modeling) — dimensional models with tests
-- [07 — Airflow Orchestration](./07_airflow_orchestration) — modular, testable DAGs
-- [08 — Spark Optimization & Benchmarking](./08_spark_optimization)
-- [09 — Observability & Monitoring](./09_observability_monitoring) — metrics, logs, traces concept
-- [11 — ADF CI/CD with Medallion Architecture](./11_adf_ci_cd_medallion)
+### Start here
 
-### Section 2 — Data Quality, Governance & Streaming at Scale
-- [02 — Data Quality Framework](./02_data_quality_framework) — Great Expectations + pytest
-- [03 — AI/ML Governance Framework](./03_ai_ml_governance) — LLM + LangChain governance patterns
-- [15 — Streaming Big Data Case Studies](./15_Streaming_Big_Data) — 6 sub-projects modeling patterns from DoorDash, Uber, Netflix, Snapchat, X, and Meta-style architectures (independent, non-affiliated reference builds)
+| Project | The problem | What the saved run shows |
+|---|---|---|
+| [22: Change data to lakehouse, with provable deletion](./22_cdc_lakehouse_privacy) | Copy a live order database into Iceberg tables, prove that nothing was lost, and remove a customer everywhere when they ask | All 4 tables match the source to the cent after a crash with 14,000 events in flight. An ordinary delete left the customer's data in 2 files. The full erasure left it in none |
+| [23: Invoice match agent](./23_invoice_match_agent) | Let an AI agent check supplier invoices without letting it pay the wrong ones | With a decider that approves everything, plain-code controls cut wrong payments from 1,751 to 174. With a careful one, to zero |
+| [24: One cloud bill from three](./24_multicloud_cost_observatory) | Show each team what it costs on AWS, Azure and Google Cloud, and flag unusual days | Totals equal the raw bills. 79% of planted incidents found, with 1.9 false alerts a month against 22.1 for a simple day-over-day rule |
+| [25: Late parts and customer orders](./25_supply_chain_ontology) | When a shipment is late, find the orders that will really miss their date, and the cheapest fix | 743 orders to look at instead of 5,441. An experiment with the objects, links and actions idea from Palantir Foundry, in open source Python |
+| [08: Spark tuning lab](./08_spark_optimization) | Make slow Spark queries fast, and measure which advice is worth following | Built-in functions ran 4.1 times faster than a Python function. Salting a skewed join by hand, a common tip, ran 2.8 times slower |
 
-### Section 3 — Applied Machine Learning
-- [12 — Linear Regression: House Prices](./12_ml_linear_regression_house_prices)
-- [13 — Logistic Regression: Customer Churn](./13_ml_logistic_regression_churn)
-- [14 — Sentiment Analysis: Movie Reviews](./14_ml_sentiment_analysis)
-- [19 — IoT Sensor Anomaly Detection Pipeline](./19_iot_anomaly_detection) — Isolation Forest + Autoencoder, 30 tests
+### By the kind of job
 
-### Section 4 — Agentic Systems & Applied AI
-- [16 — Agentic Financial Analyst ("Wall Street Swarm")](./16_Agentic_Financial_Analyst) — multi-agent system
-- [18 — Multi-Agent Task Orchestration](./18_multi_agent_orchestration) — event-driven pipeline with MCP tool integration, 37 tests
+- **Data platforms and engineering:** 22, 08, 24, [02: Data quality gate](./02_data_quality_framework), [01: Platform modernization blueprint](./01_platform_modernization_blueprint), [11: Data Factory CI/CD with medallion layers](./11_adf_ci_cd_medallion)
+- **AI agents and forward deployed work:** 23, 25, [18: Multi-agent orchestration](./18_multi_agent_orchestration) (the event bus, tools and approval steps are real, the model replies are mocked, 37 tests), [16: Financial analyst agents](./16_Agentic_Financial_Analyst) (simulated prices and news), [Quack-Quack-What](https://github.com/Taash1M/Quack-Quack-What-) (a separate React and TypeScript app that scores AI agent skills)
+- **Applied machine learning and responsible AI:** [19: IoT anomaly detection](./19_iot_anomaly_detection) (30 tests), [20: People analytics](./20_people_analytics_nlp) (33 tests), [21: Responsible AI for HR](./21_responsible_ai_hr) (34 tests), [03: AI and ML governance](./03_ai_ml_governance)
+- **Engineering leadership:** [10: Case studies](./10_case_studies_portfolio), [17: Platform leadership assets](./17_platform_leadership_assets)
 
-### Section 5 — People Analytics, Responsible AI & Leadership
-- [10 — Case Studies & Leadership Portfolio](./10_case_studies_portfolio) — architecture decisions, post-mortems, management philosophy
-- [17 — Platform Leadership Assets](./17_platform_leadership_assets) — standards, roadmap, onboarding artifacts
-- [20 — People Analytics NLP Suite](./20_people_analytics_nlp) — sentiment, headcount forecasting, org network analysis, 33 tests
-- [21 — Responsible AI Framework for HR](./21_responsible_ai_hr) — bias detection, explainability, governance, privacy, 34 tests
+### Earlier sketches
 
----
+Small examples of a pattern, kept for reference. They illustrate an idea and aren't complete systems.
 
-## Featured Deep Dives
-
-### [Platform Modernization Blueprint](./01_platform_modernization_blueprint)
-**Reference-architecture demo: Oracle → Cloud migration case study**
-📊 Illustrates: latency reduction, cost optimization, and zero-downtime cutover patterns
-🔧 Tech: Azure Synapse, Databricks, ADF, Airflow, dbt
-
-### [Data Quality Framework](./02_data_quality_framework)
-**Production-style Python framework for high-volume data quality checks**
-📊 Illustrates: automated data quality gating patterns that reduce incident rates
-🔧 Tech: Python, Pandas, Great Expectations, pytest, monitoring
-
-### [Snowflake End-to-End Platform](./04_snowflake_end_to_end)
-**Enterprise data platform patterns at scale**
-📊 Illustrates: high-throughput ingestion and cost-optimized warehouse design
-🔧 Tech: Snowflake, Snowpipe, Streams, Tasks, dbt
-
-### [Netflix-Scale Streaming Pipeline](./05_netflix_scale_pipeline)
-**High-throughput real-time data processing (reference pattern, simulated)**
-📊 Illustrates: sub-second-latency streaming architecture at large-scale throughput targets
-🔧 Tech: Kafka, Spark Streaming, Airflow, Databricks
-
-### [AI/ML Governance Framework](./03_ai_ml_governance)
-**Production AI deployment with governance at scale**
-📊 Illustrates: safe-deployment guardrails for LLM-based production systems
-🔧 Tech: GPT-4, LangChain, MCP, FastAPI, monitoring
-
-### [Case Studies & Leadership](./10_case_studies_portfolio)
-**Architecture decisions, post-mortems, team practices**
-📊 Covers: real architecture-decision records, incident post-mortems, and team practices
-🔧 Includes: ADRs, incident response, management philosophy
-
-### [Multi-Agent Task Orchestration](./18_multi_agent_orchestration)
-**Event-driven multi-agent pipeline with MCP tool integration**
-📊 Impact: Modular agent composition — Planner, Researcher, Executor, Reviewer collaborate via event bus
-🔧 Tech: Python, event-driven architecture, MCP protocol patterns, HITL checkpoints | 37 tests
-
-### [IoT Sensor Anomaly Detection Pipeline](./19_iot_anomaly_detection)
-**End-to-end ML pipeline for industrial equipment telemetry**
-📊 Impact: Processes 50-sensor fleet data with <1s detection latency, configurable alert routing
-🔧 Tech: Isolation Forest, Autoencoder, feature engineering (rolling stats, FFT), FastAPI model serving | 30 tests
-
-### [People Analytics NLP Suite](./20_people_analytics_nlp)
-**Three people analytics models: sentiment analysis, headcount forecasting, org network analysis**
-📊 Impact: NLP-based survey analysis surfaces themes invisible in Likert scores; scenario planning quantifies workforce risks
-🔧 Tech: VADER sentiment, LDA topic modeling, time series forecasting, NetworkX ONA, spectral clustering | 33 tests
-
-### [Responsible AI Framework for HR](./21_responsible_ai_hr)
-**Bias detection, explainability, governance, and privacy controls for HR ML models**
-📊 Impact: Detects injected ethnicity bias (DI ratio 0.732), generates model cards, RAG compliance scorecard gates deployment
-🔧 Tech: Four-fifths rule, equalized odds, counterfactual explanations, k-anonymity, audit trails | 34 tests
+- [04: Snowflake SQL and dbt models](./04_snowflake_end_to_end)
+- [05: Streaming pipeline](./05_netflix_scale_pipeline), simulated in Python with no Kafka. Project 22 runs the real thing
+- [06: dbt warehouse models](./06_dbt_warehouse_modeling)
+- [07: Airflow DAG](./07_airflow_orchestration)
+- [09: Observability notes](./09_observability_monitoring)
+- [12: House prices](./12_ml_linear_regression_house_prices), [13: Customer churn](./13_ml_logistic_regression_churn) and [14: Movie review sentiment](./14_ml_sentiment_analysis), three short teaching scripts
+- [15: Streaming case studies](./15_Streaming_Big_Data), patterns modeled on well-known companies, with no link to them
 
 ---
 
@@ -156,8 +100,7 @@ I'm a **data engineering leader** with 15+ years architecting enterprise platfor
 | 15+ Years | Data Engineering Leadership |
 | 26+ Engineers | Hired & Mentored (career total) |
 | 5+ Platforms | Architected & Transformed (career total) |
-| 21 Projects | Portfolio spanning cloud, ML, agentic AI & responsible AI |
-| 134 Tests | Automated tests across the 4 agentic/ML/analytics projects (18, 19, 20, 21) — verified by [`tools/check_claims.py`](./tools/check_claims.py) |
+| 251 Tests | In the ten projects that [CI](./.github/workflows/tests.yml) runs on every change. [`tools/check_claims.py`](./tools/check_claims.py) checks the counts in each README |
 | 4 Cloud Platforms | AWS, Azure, GCP, Multi-cloud |
 
 ---
@@ -199,7 +142,7 @@ I'm currently exploring **Director and Senior Manager Data Engineering** opportu
 
 ---
 
-*Last Updated: July 6, 2026*
+*Projects updated: December 25, 2026*
 *Profile Status: ✅ Active - Open to Director/Senior Manager opportunities*
 
 ---

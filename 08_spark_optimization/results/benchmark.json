@@ -1,0 +1,212 @@
+{
+  "orders": 12000000,
+  "repeats": 4,
+  "spark": "4.3.0",
+  "cores": 4,
+  "experiments": [
+    {
+      "name": "Small files",
+      "question": "Sales by channel over all orders",
+      "variants": [
+        {
+          "variant": "2,000 small files",
+          "seconds": 2.19,
+          "tasks": 71.0,
+          "files_read": 2000.0,
+          "rows_read": 12000000.0,
+          "shuffled_mb": 0.0,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 0.15,
+          "fastest": 1.91,
+          "slowest": 2.78
+        },
+        {
+          "variant": "8 larger files",
+          "seconds": 0.79,
+          "tasks": 10.0,
+          "files_read": 8.0,
+          "rows_read": 12000000.0,
+          "shuffled_mb": 0.0,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 0.35,
+          "fastest": 0.76,
+          "slowest": 0.93
+        }
+      ]
+    },
+    {
+      "name": "Partition filter",
+      "question": "Sales by channel for one week",
+      "variants": [
+        {
+          "variant": "Filter on the timestamp",
+          "seconds": 1.29,
+          "tasks": 196.0,
+          "files_read": 180.0,
+          "rows_read": 12000000.0,
+          "shuffled_mb": 0.0,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 0.17,
+          "fastest": 1.2,
+          "slowest": 1.35
+        },
+        {
+          "variant": "Filter on the partition column",
+          "seconds": 0.74,
+          "tasks": 186.0,
+          "files_read": 7.0,
+          "rows_read": 466328.0,
+          "shuffled_mb": 0.0,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 0.05,
+          "fastest": 0.73,
+          "slowest": 0.81
+        }
+      ]
+    },
+    {
+      "name": "Mid-sized join",
+      "question": "Sales by customer segment",
+      "variants": [
+        {
+          "variant": "Spark's own choice",
+          "seconds": 3.73,
+          "tasks": 20.0,
+          "files_read": 12.0,
+          "rows_read": 14000000.0,
+          "shuffled_mb": 131.8,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 2.12,
+          "fastest": 3.63,
+          "slowest": 4.05
+        },
+        {
+          "variant": "Broadcast hint",
+          "seconds": 3.04,
+          "tasks": 15.0,
+          "files_read": 12.0,
+          "rows_read": 14000000.0,
+          "shuffled_mb": 0.0,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 0.99,
+          "fastest": 2.7,
+          "slowest": 3.2
+        }
+      ]
+    },
+    {
+      "name": "Skewed join",
+      "question": "Same join, too big to broadcast, one customer with 35% of the rows",
+      "variants": [
+        {
+          "variant": "Skew handling off",
+          "seconds": 6.79,
+          "tasks": 29.0,
+          "files_read": 12.0,
+          "rows_read": 14000000.0,
+          "shuffled_mb": 1021.5,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 2.56,
+          "fastest": 6.5,
+          "slowest": 6.92
+        },
+        {
+          "variant": "Spark's default settings",
+          "seconds": 6.74,
+          "tasks": 32.0,
+          "files_read": 12.0,
+          "rows_read": 14000000.0,
+          "shuffled_mb": 1021.5,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 1.58,
+          "fastest": 6.02,
+          "slowest": 7.21
+        },
+        {
+          "variant": "Salted by hand",
+          "seconds": 18.65,
+          "tasks": 74.0,
+          "files_read": 12.0,
+          "rows_read": 14000000.0,
+          "shuffled_mb": 3285.3,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 8.25,
+          "fastest": 17.58,
+          "slowest": 19.14
+        }
+      ]
+    },
+    {
+      "name": "Python function",
+      "question": "Top promo codes after cleaning the text",
+      "variants": [
+        {
+          "variant": "Python UDF, row by row",
+          "seconds": 5.52,
+          "tasks": 10.0,
+          "files_read": 8.0,
+          "rows_read": 12000000.0,
+          "shuffled_mb": 0.2,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 2.98,
+          "fastest": 4.93,
+          "slowest": 5.83
+        },
+        {
+          "variant": "Python UDF, Arrow batches",
+          "seconds": 4.3,
+          "tasks": 10.0,
+          "files_read": 8.0,
+          "rows_read": 12000000.0,
+          "shuffled_mb": 0.2,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 2.29,
+          "fastest": 4.04,
+          "slowest": 4.55
+        },
+        {
+          "variant": "Built-in functions",
+          "seconds": 1.36,
+          "tasks": 10.0,
+          "files_read": 8.0,
+          "rows_read": 12000000.0,
+          "shuffled_mb": 0.2,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 0.62,
+          "fastest": 1.18,
+          "slowest": 1.58
+        }
+      ]
+    },
+    {
+      "name": "Cache",
+      "question": "Sales by channel, read once",
+      "variants": [
+        {
+          "variant": "No cache",
+          "seconds": 0.97,
+          "tasks": 10.0,
+          "files_read": 8.0,
+          "rows_read": 12000000.0,
+          "shuffled_mb": 0.0,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 0.44,
+          "fastest": 0.83,
+          "slowest": 1.06
+        },
+        {
+          "variant": "Cached first",
+          "seconds": 2.35,
+          "tasks": 18.0,
+          "files_read": 8.0,
+          "rows_read": 12000000.0,
+          "shuffled_mb": 0.0,
+          "spilled_mb": 0.0,
+          "longest_task_seconds": 0.7,
+          "fastest": 2.3,
+          "slowest": 2.45
+        }
+      ]
+    }
+  ]
+}

@@ -4,3 +4,4 @@ sources:
   - name: raw
     tables:
       - name: sales
+        identifier: RAW_SALES

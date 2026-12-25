@@ -1,0 +1,5 @@
+data/
+spark-warehouse/
+metastore_db/
+__pycache__/
+.pytest_cache/

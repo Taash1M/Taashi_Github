@@ -1,30 +1,74 @@
-import pandas as pd
-from great_expectations.dataset import PandasDataset
+"""Check an orders file with Great Expectations. Good rows go on, bad rows are set aside with the reason.
+
+    python src/validate_orders.py data/orders_sample.csv --allow-bad-share 0.05
+
+The exit code is 0 when the file may be loaded and 1 when it may not, so a scheduler or CI job can stop on it.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
 from pathlib import Path
 
-class OrdersDataset(PandasDataset):
-    _expectation_suite_name = "orders_expectation_suite"
+os.environ.setdefault("GX_ANALYTICS_ENABLED", "false")
 
-def load_orders_csv(path: str) -> OrdersDataset:
-    df = pd.read_csv(path)
-    return OrdersDataset(df)
+import great_expectations as gx  # noqa: E402
+import pandas as pd  # noqa: E402
 
-def main():
-    data_path = Path("data") / "orders_sample.csv"
-    ds = load_orders_csv(str(data_path))
+ROOT = Path(__file__).resolve().parents[1]
+SUITE = ROOT / "great_expectations" / "orders_expectation_suite.json"
 
-    ds.expect_column_values_to_not_be_null("order_id")
-    ds.expect_column_values_to_not_be_null("customer_id")
-    ds.expect_column_values_to_be_between("order_total", min_value=0)
-    ds.expect_column_values_to_match_regex("currency", "^[A-Z]{3}$")
 
-    results = ds.validate()
-    print(results)
+def load_suite(path: Path = SUITE) -> gx.ExpectationSuite:
+    raw = json.loads(path.read_text())
+    return gx.ExpectationSuite(name=raw["name"], expectations=raw["expectations"])
 
-    if not results["success"]:
-        raise SystemExit("Data quality checks failed.")
-    else:
-        print("All data quality checks passed.")
+
+def check(orders: pd.DataFrame, suite: gx.ExpectationSuite) -> dict[int, list[str]]:
+    """The row numbers that break a rule, with the rules they break."""
+    if orders.empty:
+        raise ValueError("the file has no rows")
+    context = gx.get_context(mode="ephemeral")
+    context.variables.progress_bars = {"globally": False}
+    asset = context.data_sources.add_pandas("files").add_dataframe_asset("orders")
+    batch = asset.add_batch_definition_whole_dataframe("all").get_batch(batch_parameters={"dataframe": orders})
+    broken: dict[int, list[str]] = {}
+    for result in batch.validate(suite, result_format="COMPLETE").results:
+        rule = result.expectation_config
+        if result.exception_info.get("raised_exception") or "unexpected_index_list" not in result.result:
+            raise ValueError(f"could not check {rule.type} on {rule.kwargs.get('column')}: is the column there?")
+        for row in result.result["unexpected_index_list"] or []:
+            broken.setdefault(row, []).append(f"{rule.kwargs['column']}: {rule.type.removeprefix('expect_column_values_to_')}")
+    return broken
+
+
+def split(orders: pd.DataFrame, broken: dict[int, list[str]]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    bad = orders.loc[sorted(broken)].copy()
+    bad["reasons"] = ["; ".join(broken[row]) for row in bad.index]
+    return orders.drop(index=list(broken)), bad
+
+
+def main(arguments: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("file", type=Path, nargs="?", default=ROOT / "data" / "orders_sample.csv")
+    parser.add_argument("--allow-bad-share", type=float, default=0.0, help="load the good rows when no more than this share is bad")
+    parser.add_argument("--output", type=Path, default=ROOT / "output")
+    options = parser.parse_args(arguments)
+    orders = pd.read_csv(options.file, dtype={"order_id": "Int64", "customer_id": "Int64"})
+    good, bad = split(orders, check(orders, load_suite()))
+    options.output.mkdir(parents=True, exist_ok=True)
+    good.to_csv(options.output / "orders_good.csv", index=False)
+    bad.to_csv(options.output / "orders_set_aside.csv", index=False)
+    share = len(bad) / len(orders)
+    passed = share <= options.allow_bad_share
+    print(f"{len(orders)} rows: {len(good)} good, {len(bad)} set aside ({share:.0%})")
+    for row, reasons in bad["reasons"].items():
+        print(f"  line {row + 2}: {reasons}")
+    print("The file may be loaded." if passed else "The file is blocked.")
+    return 0 if passed else 1
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

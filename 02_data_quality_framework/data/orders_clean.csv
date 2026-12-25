@@ -1,0 +1,4 @@
+order_id,customer_id,order_total,currency,ordered_at
+11,111,54.00,USD,2026-06-02T08:01:00Z
+12,112,19.99,EUR,2026-06-02T08:20:00Z
+13,113,0.00,GBP,2026-06-02T09:45:00Z
