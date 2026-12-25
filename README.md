@@ -60,7 +60,7 @@ I'm a **data engineering leader** with 15+ years architecting enterprise platfor
 
 ## Portfolio Index
 
-25 folders. The five below are the newest and the best place to start: each one runs on a laptop, has tests, and reports numbers from a saved run. They are personal projects on synthetic data, not work done for an employer.
+25 folders. The five below are new or rebuilt in December 2026 and are the best place to start. Each one runs on a laptop, has tests, and reports numbers from a saved run. They are personal projects on synthetic data, not work done for an employer.
 
 ### Start here
 
@@ -69,7 +69,7 @@ I'm a **data engineering leader** with 15+ years architecting enterprise platfor
 | [22: Change data to lakehouse, with provable deletion](./22_cdc_lakehouse_privacy) | Copy a live order database into Iceberg tables, prove that nothing was lost, and remove a customer everywhere when they ask | All 4 tables match the source to the cent after a crash with 14,000 events in flight. An ordinary delete left the customer's data in 2 files. The full erasure left it in none |
 | [23: Invoice match agent](./23_invoice_match_agent) | Let an AI agent check supplier invoices without letting it pay the wrong ones | With a decider that approves everything, plain-code controls cut wrong payments from 1,751 to 174. With a careful one, to zero |
 | [24: One cloud bill from three](./24_multicloud_cost_observatory) | Show each team what it costs on AWS, Azure and Google Cloud, and flag unusual days | Totals equal the raw bills. 79% of planted incidents found, with 1.9 false alerts a month against 22.1 for a simple day-over-day rule |
-| [25: Late parts and customer orders](./25_supply_chain_ontology) | When a shipment is late, find the orders that will really miss their date, and the cheapest fix | 743 orders to look at instead of 5,441. An experiment with the objects, links and actions idea from Palantir Foundry, in open source Python |
+| [25: Late parts and customer orders](./25_supply_chain_ontology) | When a shipment is late, find the orders that will really miss their date, and the cheapest fix | Over 240 delays, 743 orders to look at instead of 5,441. An experiment with the objects, links and actions idea from Palantir Foundry, in open source Python |
 | [08: Spark tuning lab](./08_spark_optimization) | Make slow Spark queries fast, and measure which advice is worth following | Built-in functions ran 4.1 times faster than a Python function. Salting a skewed join by hand, a common tip, ran 2.8 times slower |
 
 ### By the kind of job
@@ -101,7 +101,7 @@ Small examples of a pattern, kept for reference. They illustrate an idea and are
 | 26+ Engineers | Hired & Mentored (career total) |
 | 5+ Platforms | Architected & Transformed (career total) |
 | 251 Tests | In the ten projects that [CI](./.github/workflows/tests.yml) runs on every change. [`tools/check_claims.py`](./tools/check_claims.py) checks the counts in each README |
-| 4 Cloud Platforms | AWS, Azure, GCP, Multi-cloud |
+| 3 Cloud Platforms | AWS, Azure, GCP |
 
 ---
 
