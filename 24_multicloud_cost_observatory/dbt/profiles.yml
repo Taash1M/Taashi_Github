@@ -1,0 +1,7 @@
+costs:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('COST_DB', '../data/costs.duckdb') }}"
+      threads: 4

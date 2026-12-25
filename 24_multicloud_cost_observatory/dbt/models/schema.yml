@@ -1,0 +1,27 @@
+version: 2
+seeds:
+  - name: service_categories
+    description: Native service names and their FOCUS service category.
+models:
+  - name: focus_cost_and_usage
+    description: Every charge from the three clouds, in FOCUS column names.
+    columns:
+      - name: ServiceProviderName
+        quote: true
+        data_tests: [{accepted_values: {arguments: {values: [AWS, Microsoft, Google Cloud]}}}]
+      - name: ChargeCategory
+        quote: true
+        data_tests: [{accepted_values: {arguments: {values: [Usage, Purchase, Tax, Credit, Adjustment]}}}]
+      - {name: ServiceCategory, quote: true, data_tests: [not_null]}
+      - {name: BilledCost, quote: true, data_tests: [not_null]}
+      - {name: EffectiveCost, quote: true, data_tests: [not_null]}
+      - {name: BillingCurrency, quote: true, data_tests: [{accepted_values: {arguments: {values: [USD]}}}]}
+  - name: team_monthly_cost
+    description: What each team pays for a month, with its part of shared cost.
+    columns:
+      - {name: team, data_tests: [not_null, {accepted_values: {arguments: {values: [search, checkout, growth, risk, data-platform]}}}]}
+      - {name: allocated_cost, data_tests: [not_null]}
+  - name: cost_alerts
+    description: Days when a team's cost for a service was far above its usual level.
+    columns:
+      - {name: extra, data_tests: [not_null]}

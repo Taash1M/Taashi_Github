@@ -1,0 +1,13 @@
+cloud,native_service,service_category
+aws,AmazonEC2,Compute
+aws,AmazonRedshift,Databases
+aws,AmazonS3,Storage
+aws,AWSGlue,Analytics
+aws,AmazonBedrock,AI and Machine Learning
+aws,ComputeSavingsPlans,Compute
+azure,Virtual Machines,Compute
+azure,Azure Databricks,Analytics
+azure,Storage,Storage
+gcp,BigQuery,Analytics
+gcp,Compute Engine,Compute
+gcp,Cloud Storage,Storage

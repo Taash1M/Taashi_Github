@@ -73,7 +73,7 @@ Try `./run_demo.sh --customers 500 --orders 4000 --changes 2000` for a smaller r
 
 ## Limits
 
-- The Terraform passes `terraform validate`. I haven't applied it to an AWS account.
+- The Terraform passes `terraform validate`. It has not been applied to an AWS account.
 - The sink rewrites whole data files on update. That suits tables of this size. A table with billions of rows would need partitions or merge-on-read.
 - Kafka makes purged records unreadable straight away, but its log files stay on the broker until the segment is cleaned up.
 - Database backups and the PostgreSQL write-ahead log are outside this project. A real erasure process has to cover them.

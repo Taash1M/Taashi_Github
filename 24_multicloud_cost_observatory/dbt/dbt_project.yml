@@ -1,0 +1,20 @@
+name: costs
+version: "1.0.0"
+profile: costs
+model-paths: [models]
+seed-paths: [seeds]
+test-paths: [tests]
+macro-paths: [macros]
+flags:
+  send_anonymous_usage_stats: false
+vars:
+  bills: "{{ env_var('BILLS', '../data/bills') }}"
+  # Alert settings, set by judgement and left alone for the scored run on seeds 101 to 120.
+  alert_ratio: 1.35
+  alert_dollars: 150
+  alert_score: 5
+models:
+  costs:
+    staging: {+materialized: view}
+    focus: {+materialized: table}
+    marts: {+materialized: table}

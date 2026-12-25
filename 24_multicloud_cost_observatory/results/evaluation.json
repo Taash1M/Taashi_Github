@@ -1,0 +1,56 @@
+{
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "charges_checked": 2199963,
+  "largest_gap_between_raw_bill_and_model_dollars": 0.0,
+  "our_alerts": {
+    "incidents": 240,
+    "found": 189,
+    "found_share": 0.787,
+    "found_same_day": 150,
+    "median_days_to_alert": 0,
+    "alerts": 1035,
+    "false_alerts": 232,
+    "false_alerts_per_month": 1.93,
+    "missed": {
+      "creep": 18,
+      "left_running": 24,
+      "spike": 9
+    }
+  },
+  "day_over_day_rule": {
+    "incidents": 240,
+    "found": 157,
+    "found_share": 0.654,
+    "found_same_day": 151,
+    "median_days_to_alert": 0,
+    "alerts": 2813,
+    "false_alerts": 2654,
+    "false_alerts_per_month": 22.12,
+    "missed": {
+      "creep": 38,
+      "left_running": 35,
+      "spike": 10
+    }
+  }
+}

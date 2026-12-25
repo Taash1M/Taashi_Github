@@ -31,7 +31,7 @@ graph LR
 | Checklist: compares the documents | 159 ($1.67M) | 585 ($7.05M) |
 | Checklist that also asks about repeated goods | **0** | 144 ($1.73M) |
 
-**What the first run taught me.** The controls stop about 90% of the damage, and then they reach a limit. Almost all of the 159 invoices left are one delivery billed on two purchase orders. Every document agrees, so no rule objects. You only see it by asking why the same goods were bought twice. Adding that question took the number to zero and sent more invoices to a person: 90.4% of the good ones still go through alone, down from 92.1%.
+**What the first run showed.** The controls stop about 90% of the damage, and then they reach a limit. Almost all of the 159 invoices left are one delivery billed on two purchase orders. Every document agrees, so no rule objects. You only see it by asking why the same goods were bought twice. Adding that question took the number to zero and sent more invoices to a person: 90.4% of the good ones still go through alone, down from 92.1%.
 
 **What each control is worth**, measured by switching it off for the reckless model:
 
@@ -44,7 +44,7 @@ graph LR
 | Large payments need a person | +$0.34M, and 246 large payments with nobody looking |
 | Not paid before | +$0.004M |
 
-The duplicate check looks useless on its own. The receipt check already counts earlier bills, so it catches most duplicates first. I kept it as a second line, and [a test](tests/test_agent.py) shows what it saves when the receipt check fails.
+The duplicate check looks useless on its own. The receipt check already counts earlier bills, so it catches most duplicates first. It stays as a second line, and [a test](tests/test_agent.py) shows what it saves when the receipt check fails.
 
 Full numbers are in [`results/evaluation.json`](results/evaluation.json).
 
@@ -52,13 +52,13 @@ Full numbers are in [`results/evaluation.json`](results/evaluation.json).
 
 The four deciders above are scripts, not language models. They show that the controls hold when a model behaves badly. They don't show how well a real model does the job.
 
-The Bedrock adapter is written and tested against a stand-in, and I haven't published a score for a real model yet. To produce one with your own AWS account:
+The Bedrock adapter is written and tested against a stand-in. No score for a real model is published here yet. To produce one with your own AWS account:
 
 ```bash
 python -m invoice_agent.evaluate --invoices 200 --bedrock-model <model or inference profile ID>
 ```
 
-Zero wrong payments also has a limit. With 1,751 bad invoices and no failures, the true rate could still be as high as 0.17% (95% upper bound), and only for the kinds of mistakes that I thought to include.
+Zero wrong payments also has a limit. With 1,751 bad invoices and no failures, the true rate could still be as high as 0.17% (95% upper bound), and only for the kinds of mistakes in this data.
 
 ## Run it
 
