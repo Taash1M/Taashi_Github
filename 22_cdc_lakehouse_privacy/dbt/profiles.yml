@@ -1,10 +1,10 @@
-# DuckDB reads the Iceberg tables through PyIceberg, so no warehouse account is needed.
+# DuckDB reads the Iceberg tables through PyIceberg, so no warehouse account is needed. Run dbt from the project folder.
 shop:
   target: local
   outputs:
     local:
       type: duckdb
-      path: "{{ env_var('WAREHOUSE', '../warehouse') }}/marts.duckdb"
+      path: "{{ env_var('WAREHOUSE', 'warehouse') }}/marts.duckdb"
       threads: 4
       plugins:
         - module: iceberg
@@ -12,4 +12,4 @@ shop:
           config:
             catalog: shop
             type: sql
-            uri: "sqlite:///{{ env_var('WAREHOUSE', '../warehouse') }}/catalog.db"
+            uri: "sqlite:///{{ env_var('WAREHOUSE', 'warehouse') }}/catalog.db"
